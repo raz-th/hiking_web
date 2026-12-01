@@ -1,0 +1,17 @@
+Pune aici imaginile pentru prima pagină, cu exact aceste nume.
+Până le pui, în locul lor apar fundaluri verzi și ecrane goale de telefon, deci pagina arată bine și fără ele.
+
+CAPTURI DIN APLICAȚIE (PNG, verticale, de exemplu 1080x2340)
+explore.png     - Explore: harta cu trasee (sus, în telefonul din mijloc, și jos, la final)
+trail.png       - pagina unui traseu (pasul 01)
+navigator.png   - navigatorul în timpul înregistrării, harta văzută din spate (pasul 02)
+live.png        - pagina de locație live, deschisă pe telefon (pasul 03)
+
+FOTOGRAFII (JPG, ale tale sau cu licență liberă, de exemplu de pe Unsplash, fără persoane recognoscibile)
+reports.jpg     - un traseu prin pădure sau o potecă (cardul din stânga, sus)
+sunset.jpg      - apus pe creastă (cardul din dreapta, sus)
+pill.jpg        - un detaliu de munte, se vede mic, în titlu (de exemplu, o creastă)
+forest.jpg      - potecă prin pădure, eventual cu zăpadă (cardul „Raportări ca pe Waze”)
+summit.jpg      - cineva de la spate pe un vârf sau o creastă (cardul „Locație live”)
+
+Sfat: fă capturile pe un traseu frumos (Bucegi, Piatra Craiului), ziua, cu vreme bună.
