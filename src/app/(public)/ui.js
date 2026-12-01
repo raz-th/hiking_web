@@ -17,12 +17,18 @@ export function Phone({ src, className = '' }) {
 }
 
 // photo with a soft fallback color if the file is missing
-export function Photo({ src, className = '', children }) {
+export function Photo({ src, className = '', children, reveal = false, delay = 0 }) {
     return (
         <div
             className={`photo ${className}`}
-            style={{ backgroundImage: `url(${src}), linear-gradient(160deg, #c3d1ad, #6f8a5e)` }}
+            data-reveal={reveal ? '' : undefined}
+            style={{ '--d': `${delay * 90}ms` }}
         >
+            {/* separate layer so it can zoom on hover without moving the text */}
+            <div
+                className="photo-img"
+                style={{ backgroundImage: `url(${src}), linear-gradient(160deg, #c3d1ad, #6f8a5e)` }}
+            />
             {children}
         </div>
     );

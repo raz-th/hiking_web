@@ -16,25 +16,26 @@ function Check() {
 }
 
 export default function Pricing() {
-    const [yearly, setYearly] = useState(true);
+    const [yearly, setYearly] = useState(false);
     const { currency } = PRICES;
 
     return (
         <>
-            <div className="toggle" role="tablist">
+            <div className="toggle" role="tablist" data-reveal>
                 <button className={!yearly ? 'on' : ''} onClick={() => setYearly(false)}>Lunar</button>
                 <button className={yearly ? 'on' : ''} onClick={() => setYearly(true)}>Anual · −55%</button>
             </div>
 
             <div className="plans">
-                <div className="plan">
+                <div className="plan" data-reveal>
                     <p className="plan-name">Gratuit</p>
                     <p className="plan-price">0 {currency}<span> pentru totdeauna</span></p>
                     <p className="plan-desc">Tot ce îți trebuie ca să alegi tura și să ajungi înapoi în siguranță.</p>
                     <ul>{FREE.map((f) => <li key={f}><Check />{f}</li>)}</ul>
                 </div>
 
-                <div className="plan plan-dark">
+                <div className="plan plan-dark" data-reveal style={{ '--d': '120ms' }}>
+                    <div className="plan-aurora" aria-hidden="true" />
                     <p className="plan-name">Hike+ <span className="plan-tag">Pentru cei care urcă des</span></p>
                     <p className="plan-price">
                         {yearly ? PRICES.yearly : PRICES.monthly} {currency}

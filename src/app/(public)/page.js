@@ -3,6 +3,8 @@ import { SITE } from './site';
 import { Arrow, Phone, Photo } from './ui';
 import Pricing from './Pricing';
 import Waitlist from './Waitlist';
+import Motion from './Motion';
+import CountUp from './CountUp';
 
 export const metadata = { title: { absolute: 'Hike · trasee montane din România' } };
 
@@ -25,8 +27,13 @@ function StoreButtons() {
     );
 }
 
+const RANGES = ['Bucegi', 'Făgăraș', 'Piatra Craiului', 'Retezat', 'Ceahlău', 'Rodna', 'Parâng', 'Apuseni', 'Ciucaș', 'Postăvarul', 'Căliman', 'Iezer-Păpușa', 'Godeanu', 'Cozia'];
+
+// stagger helper: style={d(2)} -> this element starts 2 steps later
+const d = (i) => ({ '--d': `${i * 90}ms` });
+
 const FAQ = [
-    ['De unde sunt traseele?', 'Majoritatea din OpenStreetMap, unde voluntari cartografiază traseele marcate din toată țara. Noi le adăugăm altitudinea, vremea și descrierile, iar raportările vin de la cei care le parcurg.'],
+    // ['De unde sunt traseele?', 'Majoritatea din OpenStreetMap, unde voluntari cartografiază traseele marcate din toată țara. Noi le adăugăm altitudinea, vremea și descrierile, iar raportările vin de la cei care le parcurg.'],
     ['Merge fără semnal?', 'Da. Înregistrarea merge oricum, iar harta o ai dacă descarci traseul înainte. Locația live și raportările se trimit când prinzi din nou rețea.'],
     ['Cine îmi vede locația?', 'Doar cei cărora le trimiți tu linkul, și doar cât timp ești pe traseu. Când termini tura, partajarea se oprește, iar după 24 de ore linkul nu mai merge.'],
     ['E și pe iPhone?', SITE.appStoreUrl ? 'Da, în App Store.' : 'Pornim cu Android; varianta de iPhone urmează.'],
@@ -37,6 +44,8 @@ export default function Home() {
     return (
         <>
             {/* ---------- hero ---------- */}
+            <Motion />
+
             <section className="hero">
                 <div className="hero-glow" aria-hidden="true" />
 
@@ -69,10 +78,13 @@ export default function Home() {
                 </div>
 
                 <h1 className="hero-title">
-                    Fiecare tură,
-                    <br />
-                    <span className="hero-pill" style={{ backgroundImage: `url(${L}/pill.jpg), linear-gradient(120deg, #a1c87d, #d8f27f)` }} aria-hidden="true" />
-                    mai sigură.
+                    <span className="line"><span style={d(3)}>Fiecare tură,</span></span>
+                    <span className="line">
+                        <span style={d(4)}>
+                            <span className="hero-pill" style={{ backgroundImage: `url(${L}/pill.jpg), linear-gradient(120deg, #a1c87d, #d8f27f)` }} aria-hidden="true" />
+                            mai sigură.
+                        </span>
+                    </span>
                 </h1>
                 <p className="hero-sub">
                     Trasee montane din România, vremea de pe vârf și ce au văzut alții pe drum. Iar cei de acasă știu unde
@@ -81,15 +93,24 @@ export default function Home() {
                 <StoreButtons />
             </section>
 
+            {/* ---------- ranges marquee ---------- */}
+            <div className="marquee" aria-label="Munți din aplicație">
+                <div className="marquee-track">
+                    {[...RANGES, ...RANGES].map((r, i) => (
+                        <span key={i}>{r}<i aria-hidden="true">▲</i></span>
+                    ))}
+                </div>
+            </div>
+
             {/* ---------- features (bento) ---------- */}
             <section className="sec" id="functii">
-                <div className="sec-head">
+                <div className="sec-head" data-reveal>
                     <h2 className="display">Funcții<span className="count">07</span></h2>
                     <p className="sec-lead">Tot ce îți trebuie pentru o tură: înainte să pleci, pe drum și când te întorci.</p>
                 </div>
 
                 <div className="bento">
-                    <div className="tile tile-lime tile-wide">
+                    <div className="tile tile-lime tile-wide" data-reveal style={d(0)}>
                         <div className="tile-copy">
                             <h3>Vremea de sus, nu din oraș</h3>
                             <p>Temperatura, vântul și ploaia pe ore la altitudinea vârfului, plus la ce oră e bine să pleci.</p>
@@ -100,7 +121,7 @@ export default function Home() {
                                 {[['09', '2°', 0], ['11', '4°', 0], ['13', '5°', 10], ['15', '3°', 40], ['17', '0°', 70]].map(([h, t, r]) => (
                                     <div key={h} className="wx-h">
                                         <span className="wx-t">{t}</span>
-                                        <span className="wx-bar"><span style={{ height: `${Math.max(6, r)}%` }} /></span>
+                                        <span className="wx-bar"><span style={{ '--h': `${Math.max(6, r)}%` }} /></span>
                                         <span className="wx-time">{h}:00</span>
                                     </div>
                                 ))}
@@ -109,25 +130,25 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <Photo src={`${L}/forest.jpg`} className="tile tile-photo">
+                    <Photo src={`${L}/forest.jpg`} className="tile tile-photo" reveal delay={1}>
                         <div className="tile-overlay">
                             <h3>Raportări ca pe Waze</h3>
                             <p>Zăpadă, gheață, copac căzut, câini de stână, urs. Vezi ce e pe traseu înainte să pleci.</p>
                         </div>
                     </Photo>
 
-                    <div className="tile tile-dark tile-stat">
+                    <div className="tile tile-dark tile-stat" data-reveal style={d(2)}>
                         <span className="tile-spark">✦</span>
-                        <p className="stat">150 m</p>
+                        <p className="stat"><CountUp to={150} /> m</p>
                         <p>distanța la care telefonul vibrează când te apropii de ceva raportat.</p>
                     </div>
 
-                    <div className="tile tile-soft">
+                    <div className="tile tile-soft" data-reveal style={d(0)}>
                         <h3>Ce să iei</h3>
                         <p>Lista se face din traseu, vreme și raportări.</p>
                         <div className="kit" aria-hidden="true">
-                            {[['Frontală', 'termini după apus', true], ['Colțari', 'gheață raportată azi', true], ['Apă · 2,5 l', '', false]].map(([n, w, hot]) => (
-                                <div key={n} className="kit-row">
+                            {[['Frontală', 'termini după apus', true], ['Colțari', 'gheață raportată azi', true], ['Apă · 2,5 l', '', false]].map(([n, w, hot], i) => (
+                                <div key={n} className="kit-row" style={{ '--d': `${250 + i * 120}ms` }}>
                                     <span className={`kit-check ${hot ? '' : 'kit-done'}`} />
                                     <span>
                                         {n}
@@ -138,14 +159,14 @@ export default function Home() {
                         </div>
                     </div>
 
-                    <Photo src={`${L}/summit.jpg`} className="tile tile-photo">
+                    <Photo src={`${L}/summit.jpg`} className="tile tile-photo" reveal delay={1}>
                         <div className="tile-overlay">
                             <h3>Locație live</h3>
                             <p>Cei de acasă te văd pe hartă dintr-un link, fără să instaleze nimic.</p>
                         </div>
                     </Photo>
 
-                    <div className="tile tile-glow tile-wide">
+                    <div className="tile tile-glow tile-wide" data-reveal style={d(2)}>
                         <div className="tile-copy">
                             <h3>Timpul tău, nu al indicatorului</h3>
                             <p>Din turele tale aplicația învață cât de repede urci și cobori, și îți estimează orele pe trasee noi.</p>
@@ -155,7 +176,7 @@ export default function Home() {
                             <p className="pace-big">4 h 10 <span>pentru tine</span></p>
                             <div className="pace-bars">
                                 {[38, 52, 47, 63, 58, 71, 84].map((h, i) => (
-                                    <span key={i} style={{ height: `${h}%` }} className={i === 6 ? 'on' : ''} />
+                                    <span key={i} style={{ '--h': `${h}%`, '--d': `${300 + i * 70}ms` }} className={i === 6 ? 'on' : ''} />
                                 ))}
                             </div>
                             <p className="pace-note">indicatorul spune 5 h</p>
@@ -163,7 +184,7 @@ export default function Home() {
                     </div>
                 </div>
 
-                <ul className="mini">
+                <ul className="mini" data-reveal>
                     <li><strong>Hărți fără semnal.</strong> Descarci traseul acasă și îl ai pe munte.</li>
                     <li><strong>Harta pozelor.</strong> Fiecare poză apare unde ai făcut-o.</li>
                     <li><strong>Prieteni.</strong> Postezi turele, vorbiți în mesaje.</li>
@@ -172,14 +193,14 @@ export default function Home() {
 
             {/* ---------- how it works ---------- */}
             <section className="sec how" id="cum-merge">
-                <div className="how-side">
+                <div className="how-side" data-reveal>
                     <h2 className="display">Cum<br />merge</h2>
                     <p className="sec-lead">Trei pași, de acasă până înapoi acasă.</p>
                     <a href="#descarca" className="btn-dark btn-sm">Descarcă <span className="btn-dot"><Arrow /></span></a>
                 </div>
 
                 <div className="how-steps">
-                    <div className="step step-soft">
+                    <div className="step step-soft" data-reveal>
                         <span className="step-num">01</span>
                         <div className="step-copy">
                             <h3>Alegi tura</h3>
@@ -191,7 +212,7 @@ export default function Home() {
                         <Phone src={`${L}/trail.png`} className="step-phone" />
                     </div>
 
-                    <div className="step step-lime">
+                    <div className="step step-lime" data-reveal>
                         <span className="step-num">02</span>
                         <div className="step-copy">
                             <h3>Pleci</h3>
@@ -200,7 +221,7 @@ export default function Home() {
                         <Phone src={`${L}/navigator.png`} className="step-phone" />
                     </div>
 
-                    <div className="step step-dark">
+                    <div className="step step-dark" data-reveal>
                         <span className="step-num step-num-lime">03</span>
                         <div className="step-copy">
                             <h3>Ajungi acasă</h3>
@@ -213,7 +234,7 @@ export default function Home() {
 
             {/* ---------- pricing ---------- */}
             <section className="sec" id="preturi">
-                <div className="sec-head">
+                <div className="sec-head" data-reveal>
                     <h2 className="display">Prețuri</h2>
                     <p className="sec-lead">Siguranța e gratuită. Plătești doar dacă vrei mai mult.</p>
                 </div>
@@ -222,8 +243,8 @@ export default function Home() {
 
             {/* ---------- faq ---------- */}
             <section className="sec faq-sec" id="intrebari">
-                <h2 className="display">Întrebări</h2>
-                <div className="faq">
+                <h2 className="display" data-reveal>Întrebări</h2>
+                <div className="faq" data-reveal>
                     {FAQ.map(([q, a]) => (
                         <details key={q}>
                             <summary>{q}</summary>
@@ -235,7 +256,7 @@ export default function Home() {
 
             {/* ---------- cta ---------- */}
             <section className="sec" id="descarca">
-                <div className="cta">
+                <div className="cta" data-reveal>
                     <div className="cta-copy">
                         <h2 className="display display-sm">Fii pe munte<br />printre primii.</h2>
                         <p>Lasă-ne adresa și îți scriem când apare aplicația. Doar atât, fără newslettere.</p>

@@ -1,9 +1,0 @@
-Pune aici capturi de ecran din aplicație (PNG, verticale, de exemplu 1080x2340), cu exact aceste nume:
-
-explore.png     - Explore: harta cu trasee și cardurile de jos (apare sus, lângă titlu)
-trail.png       - pagina unui traseu: profilul de nivel, vremea, ce să iei
-navigator.png   - navigatorul în timpul înregistrării, harta văzută din spate
-live.png        - pagina de locație live deschisă pe telefon
-
-Până le pui, pe pagină apare doar rama telefonului, goală.
-Sfat: fă capturile pe un traseu frumos (Bucegi, Piatra Craiului), ziua, cu vreme bună.

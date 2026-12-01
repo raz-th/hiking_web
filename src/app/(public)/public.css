@@ -150,11 +150,20 @@
 
 .photo {
     position: relative;
+    overflow: hidden;
     background-color: #c9d3b8;
-    background-image: linear-gradient(160deg, #b9c9a4, #6f8a5e);
+}
+
+.photo-img {
+    position: absolute;
+    inset: 0;
     background-size: cover;
     background-position: center;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
+
+.photo > :not(.photo-img) { position: relative; z-index: 1; }
+.photo .chip-top, .photo .tile-overlay { position: absolute; }
 
 .hero-card {
     height: 300px;
@@ -432,7 +441,7 @@
 .wx-h { display: flex; flex-direction: column; align-items: center; gap: 6px; font-size: 12px; }
 .wx-t { font-weight: 700; font-size: 14px; }
 .wx-bar { display: flex; align-items: flex-end; width: 8px; height: 44px; border-radius: 4px; background: #eef0e8; overflow: hidden; }
-.wx-bar span { width: 100%; background: #6fa8dc; border-radius: 4px; }
+.wx-bar span { width: 100%; height: var(--h); background: #6fa8dc; border-radius: 4px; }
 .wx-time { color: var(--muted); }
 .wx-tip { margin: 12px 0 0 !important; font-size: 12px !important; line-height: 1.4; }
 
@@ -466,7 +475,7 @@
 .pace-big { margin: 4px 0 0 !important; font-size: 30px !important; font-weight: 700; color: var(--ink) !important; letter-spacing: -0.02em; }
 .pace-big span { font-size: 13px; font-weight: 500; color: var(--muted); }
 .pace-bars { display: flex; align-items: flex-end; gap: 6px; height: 70px; margin-top: 12px; }
-.pace-bars span { flex: 1; border-radius: 6px; background: #e3e6dc; }
+.pace-bars span { flex: 1; height: var(--h); border-radius: 6px; background: #e3e6dc; }
 .pace-bars span.on { background: linear-gradient(to top, var(--brand), var(--lime)); }
 .pace-note { margin: 8px 0 0 !important; font-size: 12px !important; }
 
@@ -719,4 +728,154 @@
     .float-left { left: -4px; bottom: 90px; width: 180px; padding: 10px 12px; }
     .float-right { right: -4px; bottom: -24px; padding: 12px 14px; }
     .hero-title { margin-top: 64px; }
+}
+
+
+/* =====================================================================
+   MOTION
+   Everything below only runs when JS added html.motion and the visitor
+   didn't ask for reduced motion. Without it, the page is simply static.
+   ===================================================================== */
+
+@keyframes rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+@keyframes line-up { from { transform: translateY(105%); } to { transform: none; } }
+@keyframes fly-left { from { opacity: 0; transform: translate(-60px, 30px) rotate(-10deg); } to { opacity: 1; transform: rotate(-3deg); } }
+@keyframes fly-right { from { opacity: 0; transform: translate(60px, 30px) rotate(10deg); } to { opacity: 1; transform: rotate(3deg); } }
+@keyframes phone-in { from { opacity: 0; transform: translateY(60px) scale(0.94); } to { opacity: 1; transform: none; } }
+@keyframes pop { 0% { opacity: 0; transform: translateY(14px) scale(0.92); } 70% { transform: translateY(-3px) scale(1.02); } 100% { opacity: 1; transform: none; } }
+@keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
+@keyframes glow-drift { 0%, 100% { transform: translateX(-50%) scale(1); } 50% { transform: translateX(-47%) scale(1.08); } }
+@keyframes shimmer { from { background-position: 0% 50%; } to { background-position: 200% 50%; } }
+@keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@keyframes aurora { 0%, 100% { transform: translate(0, 0) scale(1); } 50% { transform: translate(-18%, 12%) scale(1.25); } }
+@keyframes ping { 0% { box-shadow: 0 0 0 0 rgba(217, 164, 65, 0.55); } 100% { box-shadow: 0 0 0 10px rgba(217, 164, 65, 0); } }
+@keyframes tick { from { transform: scale(0); } 60% { transform: scale(1.25); } to { transform: scale(1); } }
+
+@media (prefers-reduced-motion: no-preference) {
+    /* ---- hero, on load ---- */
+    .hero-glow { animation: glow-drift 12s ease-in-out infinite; }
+
+    .hero-card-left { animation: fly-left 1s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.15s; }
+    .hero-card-right { animation: fly-right 1s cubic-bezier(0.2, 0.8, 0.2, 1) both 0.25s; }
+    .hero-phone { animation: phone-in 1s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+
+    .float-left { animation: pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both 0.9s, bob 6s ease-in-out infinite 1.6s; }
+    .float-right { animation: pop 0.7s cubic-bezier(0.3, 1.4, 0.5, 1) both 1.1s, bob 7s ease-in-out infinite 2s; }
+
+    .hero-title .line { display: block; overflow: hidden; padding-bottom: 0.08em; }
+    .hero-title .line > span { display: inline-block; animation: line-up 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) both; animation-delay: calc(0.2s + var(--d, 0ms)); }
+
+    .hero-pill {
+        background-size: cover, 200% 100%;
+        animation: shimmer 6s linear infinite;
+    }
+
+    .hero-sub { animation: rise 0.8s ease both 0.7s; }
+    .hero .stores { animation: rise 0.8s ease both 0.85s; }
+
+    /* hero cards drift with scroll (parallax), on top of their entrance */
+    .motion .hero-card-left .photo-img { transform: translateY(calc(var(--sy, 0) * 0.06px)) scale(1.12); }
+    .motion .hero-card-right .photo-img { transform: translateY(calc(var(--sy, 0) * -0.06px)) scale(1.12); }
+
+    /* ---- nav gets solid when you scroll ---- */
+    .nav { transition: box-shadow 0.3s ease, background 0.3s ease, padding 0.3s ease; }
+    [data-scrolled] .nav { background: rgba(255, 255, 255, 0.92); box-shadow: 0 10px 30px rgba(18, 19, 17, 0.1); }
+
+    /* ---- marquee ---- */
+    .marquee-track { animation: marquee 38s linear infinite; }
+    .marquee:hover .marquee-track { animation-play-state: paused; }
+
+    /* ---- reveal on scroll ---- */
+    .motion [data-reveal] {
+        opacity: 0;
+        transform: translateY(36px);
+        transition:
+            opacity 0.8s ease var(--d, 0ms),
+            transform 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0ms);
+    }
+    .motion [data-reveal].is-in { opacity: 1; transform: none; }
+
+    /* steps: phone slides up a bit later than its card */
+    .motion .step .step-phone { transform: translateY(80px); transition: transform 1.1s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s; }
+    .motion .step.is-in .step-phone { transform: none; }
+
+    /* weather bars and pace bars grow when the tile shows up */
+    .motion .wx-bar span, .motion .pace-bars span { height: 0; transition: height 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0.35s); }
+    .motion .is-in .wx-bar span, .motion .is-in .pace-bars span { height: var(--h); }
+    .motion .wx-h:nth-child(2) .wx-bar span { --d: 0.42s; }
+    .motion .wx-h:nth-child(3) .wx-bar span { --d: 0.49s; }
+    .motion .wx-h:nth-child(4) .wx-bar span { --d: 0.56s; }
+    .motion .wx-h:nth-child(5) .wx-bar span { --d: 0.63s; }
+
+    /* kit list: rows slide in, the "today" items pulse, water gets ticked */
+    .motion .kit-row { opacity: 0; transform: translateX(-14px); transition: opacity 0.5s ease var(--d), transform 0.6s ease var(--d); }
+    .motion .is-in .kit-row { opacity: 1; transform: none; }
+    .motion .is-in .kit-check:not(.kit-done) { border-color: #d9a441; animation: ping 1.8s ease-out infinite 1.2s; }
+    .motion .kit-done { transform: scale(0); }
+    .motion .is-in .kit-done { animation: tick 0.5s ease both 1s; }
+
+    /* ---- hover ---- */
+    .tile, .step, .plan { transition: transform 0.35s ease, box-shadow 0.35s ease; }
+    .motion [data-reveal].tile.is-in:hover,
+    .motion [data-reveal].plan.is-in:hover { transform: translateY(-6px); box-shadow: 0 22px 44px rgba(18, 19, 17, 0.12); }
+    .tile-photo:hover .photo-img { transform: scale(1.07); }
+    .btn-dark:hover .btn-dot, .btn-light:hover .btn-dot { transform: rotate(45deg); }
+    .btn-dot { transition: transform 0.3s ease; }
+
+    /* ---- pricing: slow aurora in the dark card ---- */
+    .plan-aurora {
+        position: absolute;
+        top: -40%;
+        right: -30%;
+        width: 90%;
+        height: 120%;
+        border-radius: 50%;
+        background: radial-gradient(closest-side, rgba(161, 200, 125, 0.35), transparent);
+        filter: blur(20px);
+        animation: aurora 14s ease-in-out infinite;
+        pointer-events: none;
+    }
+
+    /* ---- cta phone floats ---- */
+    .cta.is-in .cta-phone { animation: bob 7s ease-in-out infinite; }
+
+    /* ---- faq answer ---- */
+    .faq details[open] p { animation: rise 0.4s ease both; }
+}
+
+/* static parts the motion relies on */
+.plan-dark { position: relative; overflow: hidden; }
+.plan-dark > :not(.plan-aurora) { position: relative; z-index: 1; }
+
+.marquee {
+    overflow: hidden;
+    padding: 18px 0;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    background: var(--card);
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+
+.marquee-track {
+    display: flex;
+    width: max-content;
+}
+
+.marquee-track span {
+    display: inline-flex;
+    align-items: center;
+    gap: 28px;
+    padding-right: 28px;
+    font-size: 22px;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    color: #2a2b28;
+    white-space: nowrap;
+}
+
+.marquee-track i {
+    font-style: normal;
+    font-size: 11px;
+    color: var(--brand);
 }
