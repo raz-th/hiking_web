@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { SITE } from './site';
 import { Arrow } from './ui';
 import './public.css';
+import ScrollTop from '@/components/ScrollTop';
 
 export const metadata = {
     title: { default: `${SITE.name} · trasee montane din România`, template: `%s · ${SITE.name}` },
@@ -19,10 +20,10 @@ export default function PublicLayout({ children }) {
                         {SITE.name}
                     </Link>
                     <div className="nav-links">
-                        <Link href="/#functii">Funcții</Link>
-                        <Link href="/#cum-merge">Cum merge</Link>
+                        <Link href="/trasee">Trasee</Link>
+                        <Link href="/zone">Zone</Link>
+                        <Link href="/ghiduri">Ghiduri</Link>
                         <Link href="/#preturi">Prețuri</Link>
-                        <Link href="/#intrebari">Întrebări</Link>
                     </div>
                     <a href={store} className="btn-dark btn-sm">
                         Descarcă <span className="btn-dot"><Arrow /></span>
@@ -37,17 +38,28 @@ export default function PublicLayout({ children }) {
                     <div>
                         <p className="foot-logo"><span className="nav-mark" aria-hidden="true">▲</span>{SITE.name}</p>
                         <p className="foot-muted">Trasee montane din România. Date hărți © OpenStreetMap contributors, © Mapbox.</p>
+                        <p className="foot-muted">Urgență pe munte: <a href="tel:112">112</a> sau <a href="tel:0725826668">0SALVAMONT (0725 826 668)</a></p>
                     </div>
-                    <div className="foot-links">
-                        <Link href="/confidentialitate">Confidențialitate</Link>
-                        <Link href="/termeni">Termeni</Link>
-                        <Link href="/sterge-cont">Ștergerea contului</Link>
-                        <Link href="/contact">Contact</Link>
+                    <div className="foot-cols">
+                        <div className="foot-links">
+                            <Link href="/trasee">Trasee</Link>
+                            <Link href="/zone">Zone</Link>
+                            <Link href="/ghiduri">Ghiduri</Link>
+                            <Link href="/siguranta">Siguranță pe munte</Link>
+                        </div>
+                        <div className="foot-links">
+                            <Link href="/confidentialitate">Confidențialitate</Link>
+                            <Link href="/cookies">Cookie-uri</Link>
+                            <Link href="/termeni">Termeni</Link>
+                            <Link href="/sterge-cont">Ștergerea contului</Link>
+                            <Link href="/contact">Contact</Link>
+                        </div>
                     </div>
                 </div>
                 <p className="foot-copy">© 2026 {SITE.name}</p>
             </footer>
+
+            <ScrollTop />
         </div>
     );
 }
-

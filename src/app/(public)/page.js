@@ -5,6 +5,7 @@ import Pricing from './Pricing';
 import Waitlist from './Waitlist';
 import Motion from './Motion';
 import CountUp from './CountUp';
+import { getZones } from './trasee/data';
 
 export const metadata = { title: { absolute: 'Hike · trasee montane din România' } };
 
@@ -27,6 +28,7 @@ function StoreButtons() {
     );
 }
 
+// used only if the zones can't be loaded
 const RANGES = ['Bucegi', 'Făgăraș', 'Piatra Craiului', 'Retezat', 'Ceahlău', 'Rodna', 'Parâng', 'Apuseni', 'Ciucaș', 'Postăvarul', 'Căliman', 'Iezer-Păpușa', 'Godeanu', 'Cozia'];
 
 // stagger helper: style={d(2)} -> this element starts 2 steps later
@@ -40,7 +42,11 @@ const FAQ = [
     ['Cum îmi șterg contul?', 'Din aplicație, în Setări, sau scriindu-ne. Detalii pe pagina despre ștergerea contului.'],
 ];
 
-export default function Home() {
+export default async function Home() {
+    const zones = await getZones(); // cached, sorted by number of trails
+    const totalTrails = zones.reduce((s, z) => s + z.n, 0);
+    const marquee = zones.length ? zones.slice(0, 14) : RANGES.map((r) => ({ region: r }));
+
     return (
         <>
             {/* ---------- hero ---------- */}
@@ -91,14 +97,25 @@ export default function Home() {
                     ești.
                 </p>
                 <StoreButtons />
+                {totalTrails > 0 && (
+                    <p className="hero-browse">
+                        sau <Link href="/trasee">răsfoiește cele {totalTrails.toLocaleString('ro-RO')} de trasee</Link> pe site →
+                    </p>
+                )}
             </section>
 
             {/* ---------- ranges marquee ---------- */}
             <div className="marquee" aria-label="Munți din aplicație">
                 <div className="marquee-track">
-                    {[...RANGES, ...RANGES].map((r, i) => (
-                        <span key={i}>{r}<i aria-hidden="true">▲</i></span>
-                    ))}
+                    {[0, 1].map((copy) => marquee.map((z) => (
+                        // the second copy only fills the loop: hidden from screen readers and the keyboard
+                        <span key={`${copy}-${z.region}`} aria-hidden={copy === 1 || undefined}>
+                            {z.slug ? (
+                                <Link href={`/zone/${z.slug}`} tabIndex={copy ? -1 : undefined}>{z.region}</Link>
+                            ) : z.region}
+                            <i aria-hidden="true">▲</i>
+                        </span>
+                    )))}
                 </div>
             </div>
 
@@ -262,7 +279,8 @@ export default function Home() {
                         <p>Lasă-ne adresa și îți scriem când apare aplicația. Doar atât, fără newslettere.</p>
                         <Waitlist />
                         <p className="cta-safety">
-                            Pe munte, în caz de urgență: 112 sau Salvamont, <a href="tel:0725826668">0725 826 668</a>.
+                            Pe munte, în caz de urgență: 112 sau Salvamont, <a href="tel:0725826668">0725 826 668</a>.{' '}
+                            <Link href="/siguranta">Ce spui când suni</Link>
                         </p>
                     </div>
                     <Phone src={`${L}/explore.png`} className="cta-phone" />
