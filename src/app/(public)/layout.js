@@ -3,6 +3,7 @@ import { SITE } from './site';
 import { Arrow } from './ui';
 import './public.css';
 import ScrollTop from '@/components/ScrollTop';
+import MobileMenu from '@/components/MobileMenu';
 
 export const metadata = {
     title: { default: `${SITE.name} · trasee montane din România`, template: `%s · ${SITE.name}` },
@@ -25,9 +26,12 @@ export default function PublicLayout({ children }) {
                         <Link href="/ghiduri">Ghiduri</Link>
                         <Link href="/#preturi">Prețuri</Link>
                     </div>
-                    <a href={store} className="btn-dark btn-sm">
-                        Descarcă <span className="btn-dot"><Arrow /></span>
-                    </a>
+                    <div className="nav-end">
+                        <a href={store} className="btn-dark btn-sm">
+                            Descarcă <span className="btn-dot"><Arrow /></span>
+                        </a>
+                        <MobileMenu store={store} name={SITE.name} />
+                    </div>
                 </nav>
             </header>
 
